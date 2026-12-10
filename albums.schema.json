@@ -1,0 +1,364 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Config",
+  "type": "object",
+  "properties": {
+    "album": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Album"
+      }
+    },
+    "sync": {
+      "$ref": "#/$defs/SyncConfig"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Album": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "match": {
+          "$ref": "#/$defs/Rule"
+        },
+        "name": {
+          "type": "string"
+        },
+        "prune": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "match"
+      ]
+    },
+    "AssetType": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video",
+        "audio",
+        "other"
+      ]
+    },
+    "DateRange": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        },
+        "to": {
+          "description": "Inclusive.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null
+        }
+      },
+      "additionalProperties": false
+    },
+    "IdSet": {
+      "type": "object",
+      "properties": {
+        "all": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "any": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        },
+        "exact": {
+          "description": "Only assets whose recognised people are exactly `all` (people only).",
+          "type": "boolean",
+          "default": false
+        },
+        "none": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "NumRange": {
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        },
+        "min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint8",
+          "maximum": 255,
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "OneOrMany": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ]
+    },
+    "Rule": {
+      "type": "object",
+      "properties": {
+        "albums": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdSet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "any": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Rule"
+          }
+        },
+        "city": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OneOrMany"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "country": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OneOrMany"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "favorite": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "filename": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextMatch"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "people": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdSet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NumRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "raw": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": true
+        },
+        "state": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OneOrMany"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tags": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/IdSet"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taken": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DateRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AssetType"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visibility": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/Visibility"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "SyncConfig": {
+      "type": "object",
+      "properties": {
+        "concurrency": {
+          "type": "integer",
+          "format": "uint",
+          "default": 4,
+          "minimum": 0
+        },
+        "interval": {
+          "type": "string",
+          "default": "1day"
+        },
+        "prune": {
+          "type": "boolean",
+          "default": true
+        },
+        "start_delay": {
+          "type": "string",
+          "default": "0s"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TextMatch": {
+      "type": "object",
+      "properties": {
+        "contains": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ends_with": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "like": {
+          "description": "SQL LIKE pattern, passed through as is.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "starts_with": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Visibility": {
+      "type": "string",
+      "enum": [
+        "timeline",
+        "archive",
+        "hidden",
+        "locked"
+      ]
+    }
+  }
+}

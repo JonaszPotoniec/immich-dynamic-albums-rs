@@ -1,0 +1,47 @@
+#:schema ./albums.schema.json
+
+[sync]
+interval = "24h"
+start_delay = "2m"
+concurrency = 4
+prune = true
+
+[[album]]
+name = "Me and her"
+match.people = { all = ["Me", "abd50b9e-e499-4dbd-8b23-cec844a148a5"] }
+
+[[album]]
+name = "Just the two of us"
+match.people = { all = ["Me", "Her"], exact = true }
+
+[[album]]
+name = "Southeast Asia 2022"
+description = "Managed by immich-dynamic-albums"
+[album.match]
+country = ["Thailand", "Laos", "Cambodia", "Malaysia"]
+favorite = true
+type = "image"
+taken = { from = 2022-07-20, to = 2022-08-25 }
+
+[[album]]
+name = "Football"
+prune = false
+[album.match]
+path = { contains = "Football" }
+rating = { min = 4 }
+
+[[album]]
+name = "Family trips"
+[album.match]
+tags = { any = ["Family/Trips"] }
+people = { none = ["Ex"] }
+any = [
+  { taken = { from = 2024-06-01, to = 2024-06-03 } },
+  { taken = { from = 2025-01-15, to = 2025-01-20 } },
+]
+
+[[album]]
+name = "Fujifilm, no people"
+[album.match]
+visibility = ["timeline", "archive", "hidden"]
+raw = { make = { eq = "FUJIFILM" }, hasPeople = { eq = false } }
